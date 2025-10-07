@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pousse Folie — Produits capillaires</title>
+  <meta name="description" content="Pousse Folie — Gamme de produits capillaires naturels pour cheveux africains. Shampoing, huile, crème, masque." />
+
+  <style>
+    :root{
+      --bg:#fff7f3;
+      --accent:#b7416d; /* rose profond */
+      --accent-2:#f3b2c4; /* clair */
+      --dark:#222;
+      --muted:#666;
+      --card:#ffffff;
+      --container:1100px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:var(--dark);line-height:1.45}
+
+    .site{max-width:var(--container);margin:0 auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    nav a{margin-left:16px;text-decoration:none;color:var(--dark);font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 480px;gap:32px;align-items:center;padding:32px 0}
+    .hero h1{font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+
+    .hero-visual{background:linear-gradient(160deg,#fff 0%, rgba(183,65,109,0.06) 60%);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center}
+    .mockup{width:100%;height:320px;border-radius:12px;background:linear-gradient(90deg, #fdeef2, #fff);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+
+    /* Sections */
+    section{padding:36px 0;border-top:1px solid rgba(0,0,0,0.03)}
+    h2{font-size:22px;margin:0 0 14px}
+    .grid{display:grid;gap:18px}
+
+    /* Products */
+    .products{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(29,29,29,0.04)}
+    .product-image{height:160px;border-radius:10px;background:linear-gradient(135deg,var(--accent-2),#fff);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+    .product-title{font-weight:700;margin:12px 0 6px}
+    .price{color:var(--accent);font-weight:800}
+
+    /* Benefits */
+    .benefits{grid-template-columns:repeat(3,1fr);align-items:start}
+    .benefit{display:flex;gap:12px}
+    .icon{width:56px;height:56px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+
+    /* Testimonials */
+    .testimonials{grid-template-columns:1fr 1fr}
+    .testimonial{background:linear-gradient(0deg,#fff,#fff);padding:18px;border-radius:12px}
+
+    /* CTA strip */
+    .cta-strip{display:flex;align-items:center;justify-content:space-between;padding:20px;border-radius:12px;background:linear-gradient(90deg, rgba(183,65,109,0.08), rgba(243,178,196,0.04))}
+
+    footer{padding:18px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .products{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo"><img src="images/logo.png"/></div>
+        <div>
+          <div style="font-weight:800">Pousse Folie</div>
+          <div style="font-size:13px;color:var(--muted)">Produits capillaires naturels</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#produits">Produits</a>
+        <a href="#avantages">Avantages</a>
+        <a href="#temoignages">Témoignages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Soins naturels pour cheveux africains — Pousse Folie</h1>
+          <p>Shampoing solide, huile pousse folie, crème capillaire et masque — formulés pour nourrir, renforcer et stimuler la pousse.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" id="btn-decouvrir">Découvrir la gamme</button>
+            <button class="btn btn-outline">Commander</button>
+    </div>
+ <script>
+   // Quand on clique sur le bouton
+    document.getElementById("btn-decouvrir").addEventListener("click", function () {
+      // Pop-up message
+      alert("Veuillez patienter...");
+
+      // Attendre 2 secondes avant de rediriger
+      setTimeout(function() {
+        window.location.href = "produits.html";
+      }, 2000); // 2000 ms = 2 secondes
+    });
+  </script>
+
+
+          <div style="margin-top:18px;color:var(--muted);font-size:14px">Livraison à Abidjan • Paiement CB / Mobile Money</div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mockup"><img src="images/hero.png" alt="Visuel Pousse Folie" style="width:100%;height:100%;object-fit:cover;border-radius:12px"></div>
+        </div>
+      </section>
+
+      <section id="produits">
+        <h2>Nos produits phares</h2>
+        <div class="grid products">
+          <article class="card">
+            <div class="product-image"><img src="images/shampoing.png" alt="Shampoing solide"/></div>
+            <div class="product-title">Shampoing solide — Éclat & Douceur</div>
+            <div class="price">6 500 XOF</div>
+            <p style="color:var(--muted);font-size:14px;margin-top:10px">Formulé sans sulfates, pour nettoyage en douceur.</p>
+          </article>
+
+          <article class="card">
+            <div class="product-image"><img src="images/huile.png" alt="Huile Pousse Folie"/></div>
+            <div class="product-title">Huile Pousse Folie — Croissance</div>
+            <div class="price">8 000 XOF</div>
+            <p style="color:var(--muted);font-size:14px;margin-top:10px">Mélange d'huiles naturelles pour stimuler la fibre capillaire.</p>
+          </article>
+
+          <article class="card">
+            <div class="product-image"><img src="images/masque.png" alt="Masque nourrissant"/></div>
+            <div class="product-title">Masque Nourrissant</div>
+            <div class="price">7 000 XOF</div>
+            <p style="color:var(--muted);font-size:14px;margin-top:10px">Répare et hydrate en profondeur.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="avantages">
+        <h2>Pourquoi choisir Pousse Folie ?</h2>
+        <div class="grid benefits">
+          <div class="benefit card">
+            <div class="icon">🌿</div>
+            <div>
+              <div style="font-weight:700">Ingrédients naturels</div>
+              <div style="color:var(--muted);font-size:14px">Formules sans sulfates, sans parabènes et adaptées aux cheveux afro.</div>
+            </div>
+          </div>
+
+          <div class="benefit card">
+            <div class="icon">⚡</div>
+            <div>
+              <div style="font-weight:700">Résultats visibles</div>
+              <div style="color:var(--muted);font-size:14px">Cheveux plus forts, plus brillants et croissance stimulée.</div>
+            </div>
+          </div>
+
+          <div class="benefit card">
+            <div class="icon">🚚</div>
+            <div>
+              <div style="font-weight:700">Livraison rapide</div>
+              <div style="color:var(--muted);font-size:14px">Expédition à Abidjan et grandes villes de Côte d'Ivoire.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="temoignages">
+        <h2>Témoignages</h2>
+        <div class="grid testimonials">
+          <div class="testimonial card">
+            <div style="font-weight:700">Aminata K.</div>
+            <div style="color:var(--muted);font-size:14px;margin-top:8px">"Après 6 semaines d'utilisation, mes cheveux sont plus épais et moins cassants. J'adore l'odeur !"</div>
+          </div>
+
+          <div class="testimonial card">
+            <div style="font-weight:700">Sandrine T.</div>
+            <div style="color:var(--muted);font-size:14px;margin-top:8px">"Service client réactif et livraison rapide à Abidjan. Les produits tiennent leurs promesses."</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact & commande</h2>
+        <div class="card" style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+          <div>
+            <p style="margin-top:0;color:var(--muted)">Pour commander ou recevoir des conseils personnalisés, contactez-nous :</p>
+            <ul style="color:var(--muted);font-size:15px;padding-left:18px">
+              <li>Email : anastasie.ehui94@gmail.com</li>
+              <li>Téléphone : +225 75 70 74 892</li>
+              <li>Livraison : Abidjan & provinces</li>
+            </ul>
+          </div>
+
+          <div>
+            <div style="font-weight:800;margin-bottom:8px">Pré-commander</div>
+            <form onsubmit="alert('Formulaire de contact - remplacer par action serveur');return true">
+              <div style="margin-bottom:8px"><input required placeholder="Nom" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e9e9e9" /></div>
+              <div style="margin-bottom:8px"><input required placeholder="Téléphone" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e9e9e9" /></div>
+              <div style="margin-bottom:8px"><textarea required placeholder="Message / produit souhaité" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e9e9e9"></textarea></div>
+              <button class="btn btn-primary" type="submit">Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section style="padding-top:20px">
+        <div class="cta-strip">
+          <div>
+            <div style="font-weight:800">Prêt·e·s pour des cheveux en pleine santé ?</div>
+            <div style="color:var(--muted);font-size:14px">Essayez Pousse Folie — 100% naturel, adapté aux cheveux africains.</div>
+          </div>
+          <div>
+            <button class="btn btn-primary">Acheter maintenant</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© Pousse Folie — Tous droits réservés</div>
+      <div>Made with ♥ à Aboisso</div>
+    </footer>
+  </div>
+</body>
+</html>
+
+
+

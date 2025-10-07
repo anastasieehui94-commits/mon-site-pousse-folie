@@ -1,0 +1,149 @@
+styles.css/* styles.css — Pousse Folie
+   Usage: <link rel="stylesheet" href="styles.css"> 
+*/
+
+/* ---------- Variables & base ---------- */
+:root{
+  --bg: #fff7f3;
+  --accent: #b7416d;
+  --accent-2: #f3b2c4;
+  --dark: #222;
+  --muted: #666;
+  --card: #ffffff;
+  --container: 1100px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --transition: 200ms ease;
+  --shadow-sm: 0 6px 18px rgba(0,0,0,0.06);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+  --focus: 3px solid rgba(183,65,109,0.18);
+  --max-img-height: 320px;
+  --ff-base: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body{
+  margin:0; font-family:var(--ff-base); background:linear-gradient(180deg,var(--bg), #fff);
+  color:var(--dark); line-height:1.45; -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Container & layout ---------- */
+.site{ max-width:var(--container); margin:0 auto; padding:28px; }
+.header, header{ display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.brand{ display:flex; gap:14px; align-items:center; }
+.logo{ width:56px; height:56px; border-radius:12px; background: linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:18px; }
+nav a{ margin-left:14px; text-decoration:none; color:var(--dark); font-weight:600; }
+nav a:focus { outline: none; box-shadow: var(--focus); border-radius:8px; }
+
+/* ---------- Hero ---------- */
+.hero{ display:grid; grid-template-columns: 1fr 480px; gap:32px; align-items:center; padding:28px 0; }
+.hero h1{ font-size:36px; margin:0 0 12px; line-height:1.08; }
+.hero p{ color:var(--muted); margin:0 0 18px; font-size:16px; }
+.cta-row{ display:flex; gap:12px; margin-top:8px; flex-wrap:wrap; }
+
+.btn{
+  padding:12px 18px; border-radius:14px; border:0; cursor:pointer; font-weight:800; font-size:15px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn:focus { outline:none; box-shadow: var(--focus); }
+.btn-primary{ background:var(--accent); color:white; }
+.btn-primary:hover{ transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn-outline{ background:transparent; border:2px solid var(--accent); color:var(--accent); }
+.btn-outline:hover{ background: rgba(183,65,109,0.04); transform: translateY(-2px); }
+
+/* Hero visual with responsive image */
+.hero-visual{
+  background: linear-gradient(160deg,#fff 0%, rgba(183,65,109,0.06) 60%);
+  border-radius:16px; padding:14px; display:flex; align-items:center; justify-content:center;
+  min-height: var(--max-img-height); overflow:hidden;
+}
+.hero-visual img{ width:100%; height:100%; object-fit:cover; border-radius:12px; display:block; }
+
+/* ---------- Sections & grids ---------- */
+section{ padding:36px 0; border-top:1px solid rgba(0,0,0,0.03); }
+h2{ font-size:22px; margin:0 0 14px; }
+.grid{ display:grid; gap:18px; }
+
+/* Products grid */
+.products{ grid-template-columns: repeat(3, 1fr); align-items:start; }
+.card{ background:var(--card); padding:16px; border-radius:var(--radius-md); box-shadow:var(--shadow-sm); }
+.product-image{ height:160px; border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--accent-2),#fff); }
+.product-image img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* Product text */
+.product-title{ font-weight:800; margin:12px 0 6px; font-size:16px; }
+.price{ color:var(--accent); font-weight:900; font-size:16px; }
+
+/* ---------- Benefits / icons ---------- */
+.benefits{ grid-template-columns: repeat(3,1fr); align-items:start; }
+.benefit{ display:flex; gap:12px; align-items:flex-start; }
+.icon{ width:56px; height:56px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm); font-size:20px; }
+
+/* ---------- Testimonials ---------- */
+.testimonials{ grid-template-columns:1fr 1fr; }
+.testimonial{ padding:18px; border-radius:12px; background:linear-gradient(0deg,#fff,#fff); box-shadow:var(--shadow-sm); }
+
+/* ---------- Contact / form ---------- */
+form{ display:block; }
+.form-row{ display:flex; gap:12px; }
+.form-row .field{ flex:1; }
+label{ display:block; font-weight:700; margin-bottom:6px; font-size:14px; }
+input[type="text"], input[type="tel"], input[type="email"], textarea{
+  width:100%; padding:10px 12px; border-radius:10px; border:1px solid #eee; font-size:15px;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+textarea{ min-height:110px; resize:vertical; }
+input:focus, textarea:focus{ outline:none; box-shadow: var(--focus); border-color: var(--accent); }
+
+/* Accessible placeholder and labels */
+::placeholder{ color:#bdbdbd; }
+.visually-hidden{ position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; }
+
+/* Submit button */
+.form-actions{ margin-top:8px; display:flex; gap:8px; align-items:center; }
+.btn[disabled]{ opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* ---------- CTA strip ---------- */
+.cta-strip{ display:flex; align-items:center; justify-content:space-between; padding:20px; border-radius:12px;
+  background: linear-gradient(90deg, rgba(183,65,109,0.08), rgba(243,178,196,0.04)); box-shadow:var(--shadow-sm);
+}
+
+/* ---------- Footer ---------- */
+footer{ padding:18px 0; color:var(--muted); font-size:14px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+/* ---------- Small screens: responsive rules ---------- */
+@media (max-width: 900px){
+  .hero{ grid-template-columns: 1fr; }
+  .products{ grid-template-columns: repeat(2,1fr); }
+  .testimonials{ grid-template-columns: 1fr; }
+  .hero h1{ font-size:30px; }
+}
+@media (max-width: 520px){
+  .products{ grid-template-columns: 1fr; }
+  header{ flex-direction:column; align-items:flex-start; gap:14px; }
+  .cta-strip{ flex-direction:column; align-items:flex-start; gap:12px; }
+}
+
+/* ---------- Accessibility helpers & focus management ---------- */
+/* Ensure keyboard focus is always clearly visible */
+:focus { outline: none; box-shadow: var(--focus); border-radius:8px; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Utility classes ---------- */
+.text-muted{ color:var(--muted); }
+.center{ text-align:center; }
+.row{ display:flex; gap:12px; align-items:center; }
+
+/* ---------- Small polish ---------- */
+/* Hover/tap improvements for touch */
+a, button { -webkit-tap-highlight-color: transparent; }
+/* Prevent image selection drag on mobile */
+img { user-select: none; -webkit-user-drag: none; }
+
+/* ---------- End of file ---------- */
